@@ -1,6 +1,6 @@
 const app = require('./src/app');
 const logger = require('./src/utils/logger');
-const { testConnection } = require('./src/config/supabase');
+const { testConnection } = require('./src/config/database');
 const PORT = process.env.PORT || 3000;
 const NODE_ENV = process.env.NODE_ENV || 'development';
 
@@ -65,6 +65,7 @@ startServer();
 
 // Handle uncaught exceptions
 process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err);
   logger.error('Uncaught Exception:', err);
   process.exit(1);
 });
