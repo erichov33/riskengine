@@ -1,0 +1,50 @@
+services:
+  # Backend API Service
+  - type: web
+    name: zinduka-risk-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: BCRYPT_SALT_ROUNDS
+        value: 12
+      - key: MOCK_MODE
+        value: false
+      # Add your Supabase credentials in Render dashboard
+      # - key: SUPABASE_URL
+      #   value: your-supabase-url
+      # - key: SUPABASE_ANON_KEY
+      #   value: your-supabase-anon-key
+      # - key: SUPABASE_SERVICE_ROLE_KEY
+      #   value: your-supabase-service-role-key
+      # - key: CORS_ORIGIN
+      #   value: https://zinduka-risk-frontend.onrender.com
+
+  # Frontend Service
+  - type: web
+    name: zinduka-risk-frontend
+    env: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npx serve -s build -l 10000
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Update with your backend URL after backend deployment
+      # - key: REACT_APP_API_URL
+      #   value: https://zinduka-risk-backend.onrender.com
+
+# Optional: Database (if you want to use Render's PostgreSQL instead of Supabase)
+# databases:
+#   - name: zinduka-risk-db
+#     plan: free
+#     databaseName: zinduka_risk
+#     user: zinduka_user
